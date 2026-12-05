@@ -7,7 +7,7 @@
 // - Paths are relative to this file, so the app works at / and under /reshape/.
 
 // Bump when the shell changes in a way that must not mix with old files.
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CACHE = `reshape-shell-${VERSION}`;
 
 // PRECACHE-START (tests/unit/sw.test.js checks this matches the files on disk)
