@@ -1,0 +1,264 @@
+<!-- Reshape · © 2026 Silverlight DevTech. All rights reserved. -->
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B7A6F">
+  <!-- Nothing at runtime leaves this device: no third-party origins at all. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <meta name="description" content="Reshape: compress, convert, resize, rotate, crop and make PDFs from images, on your device.">
+  <title>Reshape: images and PDFs on your device</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/theme-init.js"></script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to the tools</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#0B7A6F"/>
+      <rect x="14" y="16" width="26" height="22" rx="5" fill="#F2B84B"/>
+      <rect x="24" y="28" width="26" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.92"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Silverlight DevTech</p>
+      <h1>Reshape</h1>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="sound-toggle" class="chip-button" aria-pressed="false">Sound off</button>
+    <button type="button" id="theme-toggle" class="chip-button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="layout">
+  <section class="card intro" aria-labelledby="intro-title">
+    <h2 id="intro-title" class="sr-only">About Reshape</h2>
+    <p class="lede">Make images smaller, turn and crop them, and build PDFs from them. Everything happens on this device: nothing is uploaded.</p>
+    <p class="scope">Reshape works on images and makes PDFs from images. To merge or split existing PDFs, use Fileward.</p>
+  </section>
+
+  <div class="columns">
+    <div class="column">
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">1. Add images</h2>
+        <div id="dropzone" class="dropzone">
+          <p class="dropzone-text">Drop photos here, or choose them from your computer.</p>
+          <div class="button-row">
+            <button type="button" id="choose-files" class="button primary">Choose images</button>
+            <button type="button" id="sample-btn" class="button ghost">Try sample photos</button>
+          </div>
+          <input id="file-input" type="file" accept="image/*" multiple hidden>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="queue-title">
+        <h2 id="queue-title">Your images</h2>
+        <p id="queue-empty" class="empty">No images yet. Each one you add shows up here.</p>
+        <ul id="queue" class="queue" aria-label="Images" hidden></ul>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="card" aria-labelledby="preview-title">
+        <h2 id="preview-title">Preview</h2>
+        <p id="preview-empty" class="empty">Pick an image to see the before and after here.</p>
+        <div id="preview" class="preview" hidden>
+          <div id="preview-box" class="preview-box">
+            <div id="stage" class="stage">
+              <div id="before-slot" class="stage-slot"></div>
+              <img id="after-img" class="stage-media stage-after" alt="">
+              <span class="stage-label label-before">Original</span>
+              <span class="stage-label label-after">Result</span>
+              <div class="compare-handle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original, 50% new">
+                <span class="compare-knob" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div id="crop-frame" class="crop-frame" role="group" tabindex="0" aria-label="Crop area. Arrow keys move it, plus and minus resize it." hidden>
+              <span class="handle nw" data-corner="nw" aria-hidden="true"></span>
+              <span class="handle ne" data-corner="ne" aria-hidden="true"></span>
+              <span class="handle sw" data-corner="sw" aria-hidden="true"></span>
+              <span class="handle se" data-corner="se" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="preview-bar">
+            <button type="button" id="crop-toggle" class="button ghost" aria-pressed="false" disabled>Crop</button>
+            <p id="preview-meta" class="meta"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="adjust-title">
+        <h2 id="adjust-title">2. Adjust</h2>
+        <div class="field-group" role="group" aria-labelledby="turn-label">
+          <p id="turn-label" class="field-label">Turn and flip</p>
+          <div class="button-row">
+            <button type="button" id="rotate-left" class="button ghost" disabled>Turn left</button>
+            <button type="button" id="rotate-right" class="button ghost" disabled>Turn right</button>
+            <button type="button" id="flip-h" class="button ghost" disabled>Flip horizontally</button>
+            <button type="button" id="flip-v" class="button ghost" disabled>Flip vertically</button>
+            <button type="button" id="geo-reset" class="button ghost" disabled>Reset turns, flips and crop</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <p class="field-label">Crop</p>
+          <div class="field-row">
+            <label class="field">
+              <span>Shape</span>
+              <select id="crop-aspect">
+                <option value="free">Free</option>
+                <option value="1:1">Square (1:1)</option>
+                <option value="4:3">4:3</option>
+                <option value="3:2">3:2</option>
+                <option value="16:9">16:9</option>
+              </select>
+            </label>
+            <button type="button" id="crop-reset" class="button ghost" disabled>Remove crop</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field">
+            <span>Resize</span>
+            <select id="resize-mode">
+              <option value="keep">Keep the size</option>
+              <option value="percent">By percent</option>
+              <option value="pixels">To pixels</option>
+            </select>
+          </label>
+          <div id="resize-percent-row" class="field-row" hidden>
+            <label class="field grow">
+              <span>Size: <output id="percent-out" for="resize-percent">50%</output></span>
+              <input id="resize-percent" type="range" min="1" max="200" step="1" value="50">
+            </label>
+          </div>
+          <div id="resize-pixels-row" class="field-row" hidden>
+            <label class="field">
+              <span>Width (px)</span>
+              <input id="resize-width" type="number" min="1" max="16384" inputmode="numeric" placeholder="Keep">
+            </label>
+            <label class="field">
+              <span>Height (px)</span>
+              <input id="resize-height" type="number" min="1" max="16384" inputmode="numeric" placeholder="Keep" readonly>
+            </label>
+          </div>
+          <label class="check">
+            <input id="resize-lock" type="checkbox" checked>
+            <span>Keep proportions</span>
+          </label>
+          <p id="resize-output" class="meta" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="save-title">
+        <h2 id="save-title">3. Save as</h2>
+        <div class="field-row">
+          <label class="field grow">
+            <span>Format</span>
+            <select id="format">
+              <option value="same">Same as the original</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+              <option value="png">PNG</option>
+              <option value="pdf">PDF, one page per image</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-group">
+          <label class="field">
+            <span>Quality: <output id="quality-out" for="quality">82</output></span>
+            <input id="quality" type="range" min="10" max="100" step="1" value="82" aria-describedby="quality-hint">
+          </label>
+          <p id="quality-hint" class="meta"></p>
+        </div>
+        <div id="pdf-options" class="field-group" hidden>
+          <div class="field-row">
+            <label class="field">
+              <span>Page size</span>
+              <select id="pdf-page">
+                <option value="a4">A4</option>
+                <option value="letter">US Letter</option>
+                <option value="fit">Fit to each image</option>
+              </select>
+            </label>
+            <label class="field grow">
+              <span>PDF file name</span>
+              <input id="pdf-name" type="text" maxlength="80" value="images">
+            </label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field">
+            <span>Added to each file name</span>
+            <input id="suffix" type="text" maxlength="40" value="-reshaped">
+          </label>
+          <p id="suffix-example" class="meta"></p>
+        </div>
+        <p class="note">Metadata is removed. Exports are drawn again from the pixels, so EXIF, GPS and other tags are not written. Turns are applied to the pixels, so no orientation tag is needed.</p>
+
+        <div class="estimate" aria-live="polite">
+          <p class="estimate-line">
+            <span class="field-label">Estimated size</span>
+            <span id="estimate-bytes" class="big-number">0 B</span>
+            <span id="estimate-saved" class="chip chip-done"></span>
+          </p>
+          <p id="estimate-source" class="meta">Choose an image to see its estimated size.</p>
+        </div>
+
+        <div class="process-row">
+          <button type="button" id="process" class="button primary large" disabled>
+            <span id="process-label">Process 0 images</span>
+          </button>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-track" cx="50" cy="50" r="42"></circle>
+              <circle id="ring-arc" class="ring-arc" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"></circle>
+            </svg>
+            <span id="ring-text" class="ring-text" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="results-title">
+        <h2 id="results-title">4. Results</h2>
+        <dl class="totals">
+          <div><dt>Before</dt><dd id="total-before" class="big-number">0 B</dd></div>
+          <div><dt>After</dt><dd id="total-after" class="big-number">0 B</dd></div>
+          <div><dt>Saved</dt><dd id="total-saved" class="big-number" data-value="0">0%</dd></div>
+        </dl>
+        <p id="results-empty" class="empty">Nothing processed yet. Results appear here, with a download for each one.</p>
+        <ol id="results" class="results" aria-label="Results" hidden></ol>
+        <div class="button-row">
+          <button type="button" id="download-zip" class="button primary" disabled>Download all as ZIP</button>
+          <button type="button" id="download-files" class="button ghost" disabled>Download files one by one</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Reshape <span id="app-version"></span> · © 2026 Silverlight DevTech. All rights reserved.</p>
+  <p>Nothing you add leaves this device.</p>
+</footer>
+
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<div class="boot-error" id="boot-error" role="alert">
+  <p><strong>Reshape didn't start.</strong></p>
+  <p>Open it through its local server: double-click start.cmd (Windows) or start.command (Mac), or run <code>node scripts/serve.mjs</code>. Opening the file directly doesn't work, because browsers block the app's scripts then.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Build output and local-only folders (never committed).
+dist/
+.cert/
+# The local editor-assistant settings folder (a character class keeps its name out of this file).
+.cl[a]ude/
+# Browser test profiles, if a run ever leaves one behind.
+*-test-*/
+.chrome-profile*/
+node_modules/

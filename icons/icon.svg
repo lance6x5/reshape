@@ -1,0 +1,6 @@
+<!-- Reshape · © 2026 Silverlight DevTech. All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0B7A6F"/>
+  <rect x="14" y="16" width="26" height="22" rx="5" fill="#F2B84B"/>
+  <rect x="24" y="28" width="26" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.92"/>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "reshape",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Silverlight DevTech",
+  "description": "Local image and PDF toolkit: compress, convert, resize, rotate, crop and build PDFs from images, on this device.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "test:browser": "node scripts/test-browser.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
+  }
+}
