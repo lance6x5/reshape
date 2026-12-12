@@ -73,7 +73,11 @@ const storage = (() => {
   }
 })();
 
-const FX_COLORS = ["#0B7A6F", "#F2B84B", "#5B8DEF", "#E9617A", "#7BC96F"];
+/** The celebration's colours come from the theme: safelight red, edge-print amber and print paper. */
+function fxColors() {
+  const css = getComputedStyle(document.documentElement);
+  return ["--mark", "--edge-print", "--paper", "--accent"].map((name) => css.getPropertyValue(name).trim()).filter(Boolean);
+}
 const STATUS_TEXT = { loading: "Reading", ready: "Ready", working: "Working", done: "Done", error: "Could not process" };
 
 /** @param {string} id */
@@ -154,7 +158,7 @@ function wire() {
   const soundButton = buttonOf("sound-toggle");
   const paintSound = () => {
     soundButton.setAttribute("aria-pressed", String(state.sound));
-    soundButton.textContent = state.sound ? "Sound on" : "Sound off";
+    (soundButton.querySelector(".label") ?? soundButton).textContent = state.sound ? "Sound on" : "Sound off";
   };
   paintSound();
   soundButton.addEventListener("click", () => {
@@ -550,7 +554,7 @@ function setEditing(on) {
     $("stage").classList.toggle("editing", on);
     $("crop-frame").hidden = !on;
     $("crop-toggle").setAttribute("aria-pressed", String(on));
-    $("crop-toggle").textContent = on ? "Done cropping" : "Crop";
+    ($("crop-toggle").querySelector(".label") ?? $("crop-toggle")).textContent = on ? "Done cropping" : "Crop";
     refreshControls();
   });
   schedulePreview(0);
@@ -616,7 +620,8 @@ function showBefore(canvas, width, height) {
   canvas.className = "stage-media";
   canvas.setAttribute("aria-label", "Original picture");
   slot.replaceChildren(canvas);
-  $("preview-box").style.setProperty("--ar", String(width / height));
+  // Set on the preview, so the easel (and its crop marks) and the picture share the shape.
+  $("preview").style.setProperty("--ar", String(width / height));
 }
 
 /**
@@ -750,7 +755,7 @@ async function runBatch() {
   if (made > 0) {
     if (!reducedMotion()) {
       const rect = $("process").getBoundingClientRect();
-      burst(/** @type {HTMLCanvasElement} */ ($("fx")), { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, colors: FX_COLORS });
+      burst(/** @type {HTMLCanvasElement} */ ($("fx")), { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, colors: fxColors() });
     }
     if (state.sound) chime();
   }
@@ -832,22 +837,24 @@ function renderQueue() {
       "aria-label": `Preview ${item.name}, ${formatBytes(item.size)}, ${status}`,
       ...(item.decoded ? {} : { disabled: "" }),
     }, [
-      thumb,
+      // One frame of film: sprocket holes, the edge number (a CSS counter), the picture, and the pencil mark.
+      h("span", { class: "film" }, [h("span", { class: "edge", "aria-hidden": "true" }), thumb, h("span", { class: "pencil", "aria-hidden": "true" })]),
       h("span", { class: "queue-text" }, [
-        h("span", { class: "queue-name" }, [item.name]),
+        h("span", { class: "queue-name", title: item.name }, [item.name]),
         h("span", { class: "queue-meta" }, [
           `${formatBytes(item.size)}${item.decoded ? ` · ${item.decoded.width} × ${item.decoded.height}` : ""}`,
         ]),
       ]),
       h("span", { class: `chip chip-${item.status}`, "aria-hidden": "true" }, [status]),
     ]);
-    if (item.status === "done") pick.append(doneCheck());
+    if (item.status === "done") pick.firstElementChild?.append(doneCheck());
     const remove = h("button", {
       type: "button",
       class: "icon-button remove",
       "aria-label": `Remove ${item.name}`,
+      title: "Remove",
       ...(state.busy ? { disabled: "" } : {}),
-    }, ["Remove"]);
+    }, [icon("x")]);
     li.append(pick, remove);
     return li;
   });
@@ -856,12 +863,28 @@ function renderQueue() {
   list.hidden = state.items.length === 0;
 }
 
-/** A check mark that draws itself in when an image is done. */
+/**
+ * An icon from the sprite in index.html.
+ * @param {string} name
+ */
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", `#i-${name}`);
+  svg.append(use);
+  return svg;
+}
+
+/** A check mark that draws itself in on the frame when an image is done. */
 function doneCheck() {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("class", "check");
+  svg.setAttribute("class", "done-mark");
   svg.setAttribute("aria-hidden", "true");
   const path = document.createElementNS(ns, "path");
   path.setAttribute("d", "M5 12.5l4.2 4.2L19 7");
@@ -901,7 +924,10 @@ function resultRow(r) {
   const pct = percentSaved(r.before, r.after);
   const li = h("li", { class: "result-row reveal" });
   li.style.setProperty("--i", String(r.index));
-  const thumb = r.icon ? h("span", { class: "thumb doc", "aria-hidden": "true" }, [r.icon]) : h("img", { class: "thumb", alt: "", src: r.url });
+  // A small print with a paper border; the picture develops up from black.
+  const thumb = h("span", { class: "print" }, [
+    r.icon ? h("span", { class: "thumb doc", "aria-hidden": "true" }, [r.icon]) : h("img", { class: "thumb", alt: "", src: r.url }),
+  ]);
   const bars = h("div", { class: "bars", role: "img", "aria-label": `${formatBytes(r.before)} before, ${formatBytes(r.after)} after` });
   const before = h("span", { class: "bar bar-before" });
   const after = h("span", { class: "bar bar-after" });
@@ -914,7 +940,7 @@ function resultRow(r) {
       h("p", { class: "result-meta" }, [`${formatBytes(r.before)} to ${formatBytes(r.after)} · ${change} · ${r.label}`]),
       bars,
     ]),
-    h("a", { class: "button ghost small", href: r.url, download: r.name }, ["Download"]),
+    h("a", { class: "button ghost small", href: r.url, download: r.name }, [icon("download"), "Download"]),
   );
   // The bars draw in: start empty, then grow to their values on the next frames.
   after.style.setProperty("--w", "0%");

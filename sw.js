@@ -7,7 +7,7 @@
 // - Paths are relative to this file, so the app works at / and under /reshape/.
 
 // Bump when the shell changes in a way that must not mix with old files.
-const VERSION = "0.1.1";
+const VERSION = "0.2.0";
 const CACHE = `reshape-shell-${VERSION}`;
 
 // PRECACHE-START (tests/unit/sw.test.js checks this matches the files on disk)
@@ -43,6 +43,11 @@ const PRECACHE = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
+  "fonts/manrope-latin-400-normal.woff2",
+  "fonts/manrope-latin-600-normal.woff2",
+  "fonts/manrope-latin-700-normal.woff2",
+  "fonts/syne-latin-600-normal.woff2",
+  "fonts/syne-latin-800-normal.woff2",
 ];
 // PRECACHE-END
 

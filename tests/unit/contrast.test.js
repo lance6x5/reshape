@@ -51,6 +51,15 @@ const TEXT = [
   ["danger", "surface"],
   ["danger", "bg"],
   ["on-gold", "accent-gold"],
+  ["accent-ink", "accent-hover"],
+  ["accent", "bg"],
+  ["ink", "field"],
+  ["muted", "field"],
+  // Text printed on the film strip of the contact sheet, and labels over a picture.
+  ["film-ink", "film"],
+  ["film-muted", "film"],
+  ["edge-print", "film"],
+  ["on-overlay", "scrim"],
 ];
 const CONTROL = [
   ["control-line", "surface"],
@@ -58,11 +67,16 @@ const CONTROL = [
   ["focus", "bg"],
   ["focus", "surface"],
   ["accent", "surface-2"],
+  // Crop marks, the pencil mark round the selected frame, and the done tick.
+  ["mark", "surface"],
+  ["mark", "bg"],
+  ["mark", "film"],
+  ["safelight", "paper"],
 ];
 
 for (const [name, palette] of /** @type {const} */ ([["light", light], ["dark", dark]])) {
   test(`${name} theme defines every colour the checks need`, () => {
-    for (const key of ["bg", "surface", "surface-2", "ink", "muted", "line", "control-line", "accent", "accent-ink", "accent-soft", "accent-gold", "danger", "focus"]) {
+    for (const key of ["bg", "surface", "surface-2", "field", "ink", "muted", "line", "control-line", "accent", "accent-hover", "accent-ink", "accent-soft", "accent-gold", "danger", "focus", "mark", "safelight", "film", "film-ink", "film-muted", "edge-print", "paper", "scrim", "on-overlay"]) {
       assert.ok(palette[key], `--${key} in the ${name} theme`);
     }
   });

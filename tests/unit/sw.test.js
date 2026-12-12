@@ -30,6 +30,7 @@ test("PRECACHE lists every file the app needs, and nothing that doesn't exist", 
     "src/styles.css",
     ...walk("src").filter((f) => f.endsWith(".js")),
     ...walk("icons").filter((f) => /\.(svg|png)$/.test(f)),
+    ...walk("fonts").filter((f) => f.endsWith(".woff2")),
   ].sort();
   assert.deepEqual([...listed].sort(), shell, "PRECACHE matches the shell on disk");
 });

@@ -44,11 +44,12 @@ Versions follow the rule in `CHANGELOG.md`: a new feature gets a minor version, 
 
 ## Files
 
-- `index.html`, `src/styles.css`: the page and its look (two themes, reduced-motion support).
+- `index.html`, `src/styles.css`: the page and its darkroom look (a light table and a darkroom theme, reduced-motion support).
+- `fonts/`: the Syne and Manrope fonts, stored with the app (see `THIRD-PARTY-NOTICES.md`).
 - `src/app.js`: the page's logic. `src/main.js` starts it and registers the offline cache.
 - `src/core/`: pure logic with unit tests: ZIP and PDF writers, CRC-32, EXIF orientation, the eight orientations and crop maths, resize rules, file names, and saved settings.
 - `src/image/`: decoding and drawing with canvas.
-- `src/ui/`: the before and after slider, progress ring, count-up numbers, celebration, and theme.
+- `src/ui/`: the before and after loupe, the frame counter, count-up numbers, celebration, and theme.
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline cache and install support.
 - `scripts/`: the local server, the type check, and the browser test runner.
 - `tests/unit/`, `tests/browser/`: the tests.

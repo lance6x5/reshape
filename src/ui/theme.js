@@ -26,7 +26,9 @@ export function systemTheme() {
 export function applyTheme(theme, button) {
   document.documentElement.dataset.theme = theme;
   button.setAttribute("aria-pressed", String(theme === "dark"));
-  button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  // The button holds an icon and a label; only the label's words change.
+  const label = button.querySelector(".label") ?? button;
+  label.textContent = theme === "dark" ? "Light mode" : "Dark mode";
 }
 
 /**

@@ -5,7 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0B7A6F">
+  <meta name="theme-color" content="#E6EBF1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0A0A" media="(prefers-color-scheme: dark)">
   <!-- Nothing at runtime leaves this device: no third-party origins at all. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
@@ -21,15 +22,31 @@
   <script type="module" src="src/main.js"></script>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-rotate-left" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-rotate-right" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-flip-h" viewBox="0 0 24 24"><path d="m3 7 5 5-5 5zM21 7l-5 5 5 5zM12 2v2M12 8v2M12 14v2M12 20v2"/></symbol>
+  <symbol id="i-flip-v" viewBox="0 0 24 24"><path d="m7 3 5 5 5-5zM7 21l5-5 5 5zM2 12h2M8 12h2M14 12h2M20 12h2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1"/><path d="M4 8.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5M10 12.5h4"/></symbol>
+  <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16 3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></symbol>
+</svg>
 <a class="skip-link" href="#main">Skip to the tools</a>
 
 <header class="topbar">
   <div class="brand">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#0B7A6F"/>
-      <rect x="14" y="16" width="26" height="22" rx="5" fill="#F2B84B"/>
-      <rect x="24" y="28" width="26" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.92"/>
+      <rect class="logo-base" width="64" height="64" rx="12"/>
+      <g class="logo-hole"><rect x="7" y="6" width="6" height="5" rx="1.2"/><rect x="17.5" y="6" width="6" height="5" rx="1.2"/><rect x="29" y="6" width="6" height="5" rx="1.2"/><rect x="40.5" y="6" width="6" height="5" rx="1.2"/><rect x="51" y="6" width="6" height="5" rx="1.2"/><rect x="7" y="53" width="6" height="5" rx="1.2"/><rect x="17.5" y="53" width="6" height="5" rx="1.2"/><rect x="29" y="53" width="6" height="5" rx="1.2"/><rect x="40.5" y="53" width="6" height="5" rx="1.2"/><rect x="51" y="53" width="6" height="5" rx="1.2"/></g>
+      <rect class="logo-frame" x="10" y="17" width="44" height="30" rx="1.5"/>
+      <path class="logo-mark" d="M15 28v-6h6M43 22h6v6M49 36v6h-6M21 42h-6v-6"/>
     </svg>
     <div>
       <p class="eyebrow">Silverlight DevTech</p>
@@ -37,13 +54,14 @@
     </div>
   </div>
   <div class="top-actions">
-    <button type="button" id="sound-toggle" class="chip-button" aria-pressed="false">Sound off</button>
-    <button type="button" id="theme-toggle" class="chip-button" aria-pressed="false">Dark mode</button>
+    <button type="button" id="sound-toggle" class="tool-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sound"/></svg><span class="label">Sound off</span></button>
+    <button type="button" id="theme-toggle" class="tool-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lamp"/></svg><span class="label">Dark mode</span></button>
   </div>
 </header>
+<div class="leader" aria-hidden="true"></div>
 
 <main id="main" class="layout">
-  <section class="card intro" aria-labelledby="intro-title">
+  <section class="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" class="sr-only">About Reshape</h2>
     <p class="lede">Make images smaller, turn and crop them, and build PDFs from them. Everything happens on this device: nothing is uploaded.</p>
     <p class="scope">Reshape works on images and makes PDFs from images. To merge or split existing PDFs, use Fileward.</p>
@@ -51,31 +69,44 @@
 
   <div class="columns">
     <div class="column">
-      <section class="card" aria-labelledby="add-title">
-        <h2 id="add-title">1. Add images</h2>
+      <section class="panel" aria-labelledby="add-title">
+        <div class="panel-head">
+          <h2 id="add-title"><span class="step">01</span>Add images</h2>
+          <p class="slate" aria-hidden="true">Load film</p>
+        </div>
         <div id="dropzone" class="dropzone">
+          <svg class="drop-art" viewBox="0 0 72 40" aria-hidden="true">
+            <rect class="film-base" width="72" height="40" rx="2"/>
+            <g class="film-hole"><rect x="3" y="3" width="5" height="4" rx="1"/><rect x="13" y="3" width="5" height="4" rx="1"/><rect x="23" y="3" width="5" height="4" rx="1"/><rect x="33" y="3" width="5" height="4" rx="1"/><rect x="43" y="3" width="5" height="4" rx="1"/><rect x="53" y="3" width="5" height="4" rx="1"/><rect x="63" y="3" width="5" height="4" rx="1"/><rect x="3" y="33" width="5" height="4" rx="1"/><rect x="13" y="33" width="5" height="4" rx="1"/><rect x="23" y="33" width="5" height="4" rx="1"/><rect x="33" y="33" width="5" height="4" rx="1"/><rect x="43" y="33" width="5" height="4" rx="1"/><rect x="53" y="33" width="5" height="4" rx="1"/><rect x="63" y="33" width="5" height="4" rx="1"/></g>
+            <rect class="film-frame" x="4" y="10" width="29" height="20" rx="1"/><rect class="film-frame" x="39" y="10" width="29" height="20" rx="1"/>
+          </svg>
           <p class="dropzone-text">Drop photos here, or choose them from your computer.</p>
           <div class="button-row">
-            <button type="button" id="choose-files" class="button primary">Choose images</button>
-            <button type="button" id="sample-btn" class="button ghost">Try sample photos</button>
+            <button type="button" id="choose-files" class="button primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Choose images</button>
+            <button type="button" id="sample-btn" class="button ghost"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-image"/></svg>Try sample photos</button>
           </div>
           <input id="file-input" type="file" accept="image/*" multiple hidden>
         </div>
         <p id="notice" class="notice" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card" aria-labelledby="queue-title">
-        <h2 id="queue-title">Your images</h2>
+      <section class="panel" aria-labelledby="queue-title">
+        <div class="panel-head">
+          <h2 id="queue-title">Your images</h2>
+          <p class="slate" aria-hidden="true">Contact sheet</p>
+        </div>
         <p id="queue-empty" class="empty">No images yet. Each one you add shows up here.</p>
         <ul id="queue" class="queue" aria-label="Images" hidden></ul>
       </section>
-    </div>
 
-    <div class="column">
-      <section class="card" aria-labelledby="preview-title">
-        <h2 id="preview-title">Preview</h2>
+      <section class="panel loupe-panel" aria-labelledby="preview-title">
+        <div class="panel-head">
+          <h2 id="preview-title">Preview</h2>
+          <p class="slate" aria-hidden="true">Loupe</p>
+        </div>
         <p id="preview-empty" class="empty">Pick an image to see the before and after here.</p>
         <div id="preview" class="preview" hidden>
+          <div class="easel">
           <div id="preview-box" class="preview-box">
             <div id="stage" class="stage">
               <div id="before-slot" class="stage-slot"></div>
@@ -83,7 +114,7 @@
               <span class="stage-label label-before">Original</span>
               <span class="stage-label label-after">Result</span>
               <div class="compare-handle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original, 50% new">
-                <span class="compare-knob" aria-hidden="true"></span>
+                <span class="compare-knob" aria-hidden="true"><span class="compare-index"></span></span>
               </div>
             </div>
             <div id="crop-frame" class="crop-frame" role="group" tabindex="0" aria-label="Crop area. Arrow keys move it, plus and minus resize it." hidden>
@@ -93,23 +124,29 @@
               <span class="handle se" data-corner="se" aria-hidden="true"></span>
             </div>
           </div>
+          </div>
           <div class="preview-bar">
-            <button type="button" id="crop-toggle" class="button ghost" aria-pressed="false" disabled>Crop</button>
+            <button type="button" id="crop-toggle" class="button ghost" aria-pressed="false" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-crop"/></svg><span class="label">Crop</span></button>
             <p id="preview-meta" class="meta"></p>
           </div>
         </div>
       </section>
+    </div>
 
-      <section class="card" aria-labelledby="adjust-title">
-        <h2 id="adjust-title">2. Adjust</h2>
+    <div class="column">
+      <section class="panel" aria-labelledby="adjust-title">
+        <div class="panel-head">
+          <h2 id="adjust-title"><span class="step">02</span>Adjust</h2>
+          <p class="slate" aria-hidden="true">Enlarger</p>
+        </div>
         <div class="field-group" role="group" aria-labelledby="turn-label">
           <p id="turn-label" class="field-label">Turn and flip</p>
           <div class="button-row">
-            <button type="button" id="rotate-left" class="button ghost" disabled>Turn left</button>
-            <button type="button" id="rotate-right" class="button ghost" disabled>Turn right</button>
-            <button type="button" id="flip-h" class="button ghost" disabled>Flip horizontally</button>
-            <button type="button" id="flip-v" class="button ghost" disabled>Flip vertically</button>
-            <button type="button" id="geo-reset" class="button ghost" disabled>Reset turns, flips and crop</button>
+            <button type="button" id="rotate-left" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-left"/></svg>Turn left</button>
+            <button type="button" id="rotate-right" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-right"/></svg>Turn right</button>
+            <button type="button" id="flip-h" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flip-h"/></svg>Flip horizontally</button>
+            <button type="button" id="flip-v" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flip-v"/></svg>Flip vertically</button>
+            <button type="button" id="geo-reset" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>Reset turns, flips and crop</button>
           </div>
         </div>
 
@@ -126,7 +163,7 @@
                 <option value="16:9">16:9</option>
               </select>
             </label>
-            <button type="button" id="crop-reset" class="button ghost" disabled>Remove crop</button>
+            <button type="button" id="crop-reset" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Remove crop</button>
           </div>
         </div>
 
@@ -163,8 +200,11 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="save-title">
-        <h2 id="save-title">3. Save as</h2>
+      <section class="panel" aria-labelledby="save-title">
+        <div class="panel-head">
+          <h2 id="save-title"><span class="step">03</span>Save as</h2>
+          <p class="slate" aria-hidden="true">Developer</p>
+        </div>
         <div class="field-row">
           <label class="field grow">
             <span>Format</span>
@@ -220,20 +260,25 @@
 
         <div class="process-row">
           <button type="button" id="process" class="button primary large" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-aperture"/></svg>
             <span id="process-label">Process 0 images</span>
           </button>
-          <div class="ring-wrap">
-            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <div class="counter" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 100 100">
+              <circle class="ring-ticks" cx="50" cy="50" r="47" pathLength="36" transform="rotate(-90 50 50)"></circle>
               <circle class="ring-track" cx="50" cy="50" r="42"></circle>
               <circle id="ring-arc" class="ring-arc" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"></circle>
             </svg>
-            <span id="ring-text" class="ring-text" aria-hidden="true"></span>
+            <span class="counter-face"><span class="exp">EXP</span><span id="ring-text" class="ring-text"></span></span>
           </div>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="results-title">
-        <h2 id="results-title">4. Results</h2>
+      <section class="panel" aria-labelledby="results-title">
+        <div class="panel-head">
+          <h2 id="results-title"><span class="step">04</span>Results</h2>
+          <p class="slate" aria-hidden="true">Prints</p>
+        </div>
         <dl class="totals">
           <div><dt>Before</dt><dd id="total-before" class="big-number">0 B</dd></div>
           <div><dt>After</dt><dd id="total-after" class="big-number">0 B</dd></div>
@@ -242,8 +287,8 @@
         <p id="results-empty" class="empty">Nothing processed yet. Results appear here, with a download for each one.</p>
         <ol id="results" class="results" aria-label="Results" hidden></ol>
         <div class="button-row">
-          <button type="button" id="download-zip" class="button primary" disabled>Download all as ZIP</button>
-          <button type="button" id="download-files" class="button ghost" disabled>Download files one by one</button>
+          <button type="button" id="download-zip" class="button primary" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg>Download all as ZIP</button>
+          <button type="button" id="download-files" class="button ghost" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download files one by one</button>
         </div>
       </section>
     </div>
